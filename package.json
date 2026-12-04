@@ -10,7 +10,7 @@
     ".": {
       "import": "./dist/my-form.es.js",
       "require": "./dist/my-form.umd.js",
-      "types": "./dist/index.d.t"
+      "types": "./dist/index.d.ts"
     },
     "./style.css": "./dist/my-form.css"
   },
