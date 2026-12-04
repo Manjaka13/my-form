@@ -21,7 +21,7 @@ const emit = defineEmits<{
 	"my-change": [name: string, value: boolean];
 }>();
 
-interface IProps {
+export interface ISwitchProps {
 	color?: ColorType;
 	disabled?: boolean;
 	value?: boolean;
@@ -30,7 +30,7 @@ interface IProps {
 	name?: string;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<ISwitchProps>(), {
 	color: "theme",
 	disabled: false,
   noText: false,

@@ -93,7 +93,7 @@ import valid from "@/helpers/validation";
  * Input component
  */
 
-interface IProps {
+export interface IInputProps {
 	name?: string;
 	error?: string;
 	placeholder?: string;
@@ -106,7 +106,7 @@ interface IProps {
 	disabled?: boolean;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<IInputProps>(), {
 	placeholder: "Enter a value",
 	type: "text",
 	strongPassword: true,

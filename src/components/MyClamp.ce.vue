@@ -13,14 +13,14 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 
-interface IProps {
+export interface IClampProps {
 	lines?: number;
 	more?: string;
 	expandable?: boolean;
 	justify?: boolean;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<IClampProps>(), {
 	lines: 3,
 	more: "Voir plus",
 	expandable: true,

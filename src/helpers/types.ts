@@ -37,7 +37,7 @@ export type InputType =
 
 export type InputLayoutType = (typeof LAYOUTS)[number];
 
-export interface SelectElement {
+export interface SelectOption {
 	label: string;
 	value: string | number;
 	hide?: boolean;

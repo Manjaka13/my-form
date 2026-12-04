@@ -10,12 +10,12 @@ import type { ColorType } from "@/helpers/types";
  * Loading spinner
  */
 
-interface IProps {
+export interface ISpinnerProps {
 	color?: ColorType;
   small?: boolean;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<ISpinnerProps>(), {
 	color: "theme",
   small: false
 });

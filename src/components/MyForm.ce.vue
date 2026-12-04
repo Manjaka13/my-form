@@ -10,13 +10,13 @@
 import { ref } from "vue";
 import { generateName } from "@/helpers/utils";
 
-interface IProps {
+export interface IFormProps {
 	name?: string;
 	myTitle?: string;
 	small?: boolean;
 }
 
-const props = defineProps<IProps>();
+const props = defineProps<IFormProps>();
 
 const emit = defineEmits<{
 	"my-submit": [name: string];

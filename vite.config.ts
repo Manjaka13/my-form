@@ -15,7 +15,9 @@ export default defineConfig({
 		}),
 		dts({
 			tsconfigPath: "./tsconfig.app.json",
+			include: ["src"],
 			bundleTypes: true,
+			insertTypesEntry: true,
 		}),
 	],
 
@@ -33,7 +35,7 @@ export default defineConfig({
 			fileName: (format) => `my-form.${format}.js`,
 			cssFileName: "my-form",
 		},
-
+		copyPublicDir: false,
 		rollupOptions: {
 			external: ["vue"],
 			output: { globals: { vue: "Vue" } },

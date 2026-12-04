@@ -20,7 +20,7 @@ import { generateName } from "@/helpers/utils";
  * Simple button
  */
 
-interface IProps {
+export interface IButtonProps {
 	name?: string;
 	color?: ColorType;
 	disabled?: boolean;
@@ -30,7 +30,7 @@ interface IProps {
 	myTitle?: string;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<IButtonProps>(), {
 	color: "theme",
 	disabled: false,
 	type: BUTTON_TYPES[0],

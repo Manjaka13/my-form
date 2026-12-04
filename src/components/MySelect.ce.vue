@@ -34,24 +34,24 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { generateName } from "@/helpers/utils";
-import type { SelectElement } from "@/helpers/types";
+import type { SelectOption } from "@/helpers/types";
 
 /**
  * Select component
  */
 
-interface IProps {
+export interface ISelectProps {
 	placeholder?: string;
 	name?: string;
 	required?: boolean;
 	disabled?: boolean;
 	value?: string | number;
-	elements?: SelectElement[];
+	elements?: SelectOption[];
 	small?: boolean;
   error?: string;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<ISelectProps>(), {
 	placeholder: "Choose an option",
 });
 

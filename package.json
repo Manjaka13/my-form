@@ -9,7 +9,8 @@
   "exports": {
     ".": {
       "import": "./dist/my-form.es.js",
-      "require": "./dist/my-form.umd.js"
+      "require": "./dist/my-form.umd.js",
+      "types": "./dist/index.d.t"
     },
     "./style.css": "./dist/my-form.css"
   },

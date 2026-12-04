@@ -21,7 +21,7 @@ import type { InputLayoutType } from "@/helpers/types";
  * Wrapper for inputs
  */
 
-interface IProps {
+export interface IInputWrapperProps {
 	label?: string;
 	name?: string;
 	noDot?: boolean;
@@ -32,7 +32,7 @@ interface IProps {
 	small?: boolean;
 }
 
-const props = withDefaults(defineProps<IProps>(), {
+const props = withDefaults(defineProps<IInputWrapperProps>(), {
 	noDot: false,
 	small: false
 });

@@ -9,12 +9,12 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
-interface IProps {
+export interface IGroupProps {
   myTitle?: string;
   small?: boolean;
 }
 
-const props = defineProps<IProps>();
+const props = defineProps<IGroupProps>();
 
 const computedClasses = computed(() => [
   "my-group",
