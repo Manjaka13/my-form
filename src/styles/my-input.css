@@ -21,6 +21,7 @@
   box-sizing: border-box;
   font-weight: inherit;
   color: var(--my-color-dark-lighter);
+  text-align: inherit;
 }
 
 .my-input--disabled .my-input__field {
