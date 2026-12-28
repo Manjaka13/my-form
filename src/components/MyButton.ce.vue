@@ -86,7 +86,6 @@ function handleClick() {
       root instanceof ShadowRoot ? (root.host as HTMLElement) : buttonRef.value;
     const form =
       internals?.form ?? (host?.closest("form") as HTMLFormElement | null);
-	console.log(form);
     if (!form) return;
 
     if (typeof form.requestSubmit === "function") form.requestSubmit();
