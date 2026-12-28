@@ -12,7 +12,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useTemplateRef } from "vue";
+import {
+  computed,
+  getCurrentInstance,
+  onMounted,
+  ref,
+  useTemplateRef,
+} from "vue";
 import type { ColorType, ButtonType } from "@/helpers/types";
 import { BUTTON_TYPES } from "@/helpers/const";
 import { generateName } from "@/helpers/utils";
@@ -44,6 +50,8 @@ const emit = defineEmits<{
 }>();
 
 const buttonRef = useTemplateRef<HTMLButtonElement>("buttonRef");
+const instance = getCurrentInstance();
+let internals: ElementInternals | null = null;
 
 const computedClasses = computed(() => [
   "my-button",
@@ -57,15 +65,36 @@ const computedClasses = computed(() => [
 
 const internalName = ref(generateName("my-button", props.name));
 
+onMounted(() => {
+  const host = instance?.proxy?.$el as HTMLElement | undefined;
+  if (host && "attachInternals" in host) {
+    try {
+      internals = host.attachInternals();
+    } catch {
+      internals = null;
+    }
+  }
+});
+
 function handleClick() {
-  if (!props.disabled) emit("my-click", internalName.value);
+  if (props.disabled) return;
+  emit("my-click", internalName.value);
+
   if (props.type === "submit") {
+    const root = buttonRef.value?.getRootNode();
     const host =
-      buttonRef.value?.getRootNode() instanceof ShadowRoot
-        ? (buttonRef.value.getRootNode() as ShadowRoot).host
-        : buttonRef.value;
-    const form = host?.closest("form") as HTMLFormElement | null;
-    form?.requestSubmit();
+      root instanceof ShadowRoot ? (root.host as HTMLElement) : buttonRef.value;
+    const form =
+      internals?.form ?? (host?.closest("form") as HTMLFormElement | null);
+
+    if (!form) return;
+
+    if (typeof form.requestSubmit === "function") form.requestSubmit();
+    else {
+      form.dispatchEvent(
+        new Event("submit", { cancelable: true, bubbles: true }),
+      );
+    }
   }
 }
 </script>

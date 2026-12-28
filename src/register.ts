@@ -29,10 +29,16 @@ const components = {
 
 Object.entries(components).forEach(([tag, component]) => {
   if (!customElements.get(tag)) {
-    component.formAssociated = true;
-    customElements.define(
-      tag,
-      defineCustomElement(component, { shadowRoot: true }),
-    );
+    const ElementConstructor = defineCustomElement(component, {
+      shadowRoot: true,
+    });
+
+    if (tag === "my-button" || tag === "my-input" || tag === "my-select") {
+      (
+        ElementConstructor as unknown as { formAssociated?: boolean }
+      ).formAssociated = true;
+    }
+
+    customElements.define(tag, ElementConstructor);
   }
 });
