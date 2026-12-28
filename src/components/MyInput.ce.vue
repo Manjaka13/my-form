@@ -2,6 +2,7 @@
 	<div :class="computedClasses">
 		<!-- Input field -->
 		<input
+			ref="inputRef"
 			class="my-input__field"
 			:type="currentType"
 			:id="internalName"
@@ -14,6 +15,7 @@
 			@change="handleChange"
 			@focus="(e) => handleFocus(e, true)"
 			@blur="(e) => handleFocus(e, false)"
+			@keydown.enter="handleEnter"
 		/>
 
 		<template v-if="props.type === 'password' && !disabled">
@@ -84,7 +86,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, getCurrentInstance, onMounted, ref, useTemplateRef, watch } from "vue";
 import { generateName } from "@/helpers/utils";
 import type { ErrorType, InputType } from "@/helpers/types";
 import valid from "@/helpers/validation";
@@ -135,10 +137,54 @@ const currentType = computed(() => props.type !== "password" ? props.type : show
 
 const internalName = ref(generateName("my-input", props.name));
 const showPassword = ref(false);
+const inputRef = useTemplateRef<HTMLInputElement>("inputRef");
+const instance = getCurrentInstance();
+let internals: ElementInternals | null = null;
+
+watch(internalValue, (val) => {
+  internals?.setFormValue(val);
+});
+
+onMounted(() => {
+  const host = getHostElement();
+  if (host && "attachInternals" in host) {
+    try {
+      internals = host.attachInternals();
+      internals.setFormValue(internalValue.value);
+    } catch {
+      internals = null;
+    }
+  }
+});
+
+function handleEnter(event: KeyboardEvent) {
+  if (event.isComposing || props.disabled || props.readonly) return;
+  // Optionnel : évitez de soumettre sur Entrée si type="textarea" (non applicable ici, mais bon réflexe)
+  event.preventDefault();
+
+  const host = getHostElement();
+  const form =
+    internals?.form ?? (host?.closest("form") as HTMLFormElement | null);
+  if (!form) return;
+
+  if (typeof form.requestSubmit === "function")
+    form.requestSubmit();
+  else {
+    form.dispatchEvent(
+      new Event("submit", { cancelable: true, bubbles: true }),
+    );
+  }
+}
 
 function handleInput(event: Event) {
 	const target = event.target as HTMLInputElement;
 	emit("my-input", internalName.value, target.value || "");
+}
+
+function getHostElement(): HTMLElement | null {
+  const root = inputRef.value?.getRootNode();
+  if (root instanceof ShadowRoot) return root.host as HTMLElement;
+  return (instance?.proxy?.$el as HTMLElement | undefined) ?? null;
 }
 
 function handleChange(event: Event) {
