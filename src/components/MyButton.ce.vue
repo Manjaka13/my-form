@@ -76,27 +76,25 @@ onMounted(() => {
   }
 });
 
-function handleClick(e: MouseEvent) {
-  console.log("[my-button] raw click", {
-    disabled: props.disabled,
-    type: props.type,
-    target: (e.target as HTMLElement)?.tagName,
-  });
+function handleClick() {
   if (props.disabled) return;
   emit("my-click", internalName.value);
 
   if (props.type === "submit") {
-    const host = document.querySelector("my-button")?.shadowRoot?.host as
-      | HTMLElement
-      | undefined;
     const root = buttonRef.value?.getRootNode();
-    const resolvedHost =
-      root instanceof ShadowRoot
-        ? (root.host as HTMLElement)
-        : (host ?? buttonRef.value);
-    const form = resolvedHost?.closest("form") as HTMLFormElement | null;
-    console.log("[my-button] resolved form", form);
-    form?.requestSubmit();
+    const host =
+      root instanceof ShadowRoot ? (root.host as HTMLElement) : buttonRef.value;
+    const form =
+      internals?.form ?? (host?.closest("form") as HTMLFormElement | null);
+	console.log(form);
+    if (!form) return;
+
+    if (typeof form.requestSubmit === "function") form.requestSubmit();
+    else {
+      form.dispatchEvent(
+        new Event("submit", { cancelable: true, bubbles: true }),
+      );
+    }
   }
 }
 </script>
